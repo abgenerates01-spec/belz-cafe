@@ -1,0 +1,377 @@
+/* 1. Color Palette (CSS Variables) */
+:root {
+  --dark-roast: #231510;
+  --espresso: #3B231A;
+  --warm-gold: #C99A3E;
+  --gold-hover: #B0832C;
+  --cream-bg: #FAF6F0;
+  --card-bg: #FFFFFF;
+  --text-dark: #2B1E18;
+  --text-muted: #6B574E;
+}
+
+/* 2. Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* 3. Header & Navigation (Flexbox) */
+header {
+  background-color: var(--dark-roast);
+  border-bottom: 3px solid var(--warm-gold);
+  padding: 16px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--warm-gold);
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: var(--cream-bg);
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--warm-gold);
+  border-bottom: 2px solid var(--warm-gold);
+}
+
+/* 4. Hero Section & Button */
+.hero {
+  background: linear-gradient(135deg, var(--dark-roast), var(--espresso));
+  color: var(--cream-bg);
+  text-align: center;
+  padding: 72px 0;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+  color: var(--cream-bg);
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 26px;
+  color: #E6D8C8;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--warm-gold);
+  color: var(--dark-roast);
+  padding: 12px 26px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--gold-hover);
+}
+
+/* 5. Highlights & Responsive Card Grid */
+.highlights {
+  padding: 56px 0;
+}
+
+.highlights h2 {
+  text-align: center;
+  color: var(--espresso);
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: 24px;
+  border-radius: 10px;
+  border-top: 4px solid var(--warm-gold);
+  box-shadow: 0 4px 12px rgba(35, 21, 16, 0.08);
+}
+
+.card h3 {
+  color: var(--espresso);
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--text-muted);
+}
+
+/* 6. Footer */
+footer {
+  background-color: var(--dark-roast);
+  color: var(--cream-bg);
+  text-align: center;
+  padding: 28px 0;
+  margin-top: 40px;
+  border-top: 3px solid var(--warm-gold);
+}
+
+.student-info {
+  margin-top: 8px;
+  color: var(--warm-gold);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+/* 7. Inner Page Header (Shared by Menu, About, Gallery, Contact) */
+.page-header {
+  background: linear-gradient(135deg, var(--dark-roast), var(--espresso));
+  color: var(--cream-bg);
+  text-align: center;
+  padding: 46px 0;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #E6D8C8;
+}
+
+/* 8. Menu Page */
+.menu-wrapper {
+  padding: 48px 0 20px;
+}
+
+.menu-section {
+  background-color: var(--card-bg);
+  padding: 28px;
+  border-radius: 10px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 12px rgba(35, 21, 16, 0.08);
+}
+
+.menu-section h2 {
+  color: var(--espresso);
+  border-bottom: 2px solid var(--warm-gold);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #EFE6DC;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item h3 {
+  color: var(--text-dark);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.menu-item p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.price {
+  color: var(--warm-gold);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* 9. About Page */
+.about-section {
+  padding: 48px 0 20px;
+}
+
+.about-story {
+  background-color: var(--card-bg);
+  padding: 28px;
+  border-radius: 10px;
+  border-left: 5px solid var(--warm-gold);
+  margin-bottom: 42px;
+  box-shadow: 0 4px 12px rgba(35, 21, 16, 0.08);
+}
+
+.about-story h2 {
+  color: var(--espresso);
+  margin-bottom: 12px;
+}
+
+.about-story p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--espresso);
+  margin-bottom: 24px;
+}
+/* 10. Gallery Page */
+.gallery-section {
+  padding: 48px 0 20px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.gallery-card {
+  background-color: var(--card-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(35, 21, 16, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+.gallery-thumb {
+  height: 170px;
+  background: linear-gradient(135deg, var(--espresso), var(--dark-roast));
+  color: var(--warm-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  padding: 16px;
+  text-align: center;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card figcaption {
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* 11. Contact Page */
+.contact-section {
+  padding: 48px 0 20px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.contact-card {
+  background-color: var(--card-bg);
+  padding: 28px;
+  border-radius: 10px;
+  border-top: 4px solid var(--warm-gold);
+  box-shadow: 0 4px 12px rgba(35, 21, 16, 0.08);
+}
+
+.contact-card h2 {
+  color: var(--espresso);
+  margin-bottom: 14px;
+}
+
+.contact-card h3 {
+  color: var(--espresso);
+  margin: 20px 0 8px;
+}
+
+.contact-card p {
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 0.92rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #D9CBBF;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background-color: #FFFDFB;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--warm-gold);
+}
+
+.contact-form button {
+  margin-top: 8px;
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+}
